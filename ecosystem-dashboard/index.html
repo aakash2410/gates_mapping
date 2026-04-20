@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maternal & Child Health Mapping</title>
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Vis.js Network Library -->
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h1 class="brand">Ecosystem<br><span>Mapper.</span></h1>
+            <nav>
+                <div class="nav-item active" data-view="network">Semantic Graph</div>
+                <div class="nav-item" data-view="directory">Directory</div>
+                <div class="nav-item" data-view="workstream">Architecture</div>
+            </nav>
+            <div class="legend">
+                <h3>Legend</h3>
+                <div class="legend-item"><span class="swatch" style="background:#0369a1"></span> Apex Governance</div>
+                <div class="legend-item"><span class="swatch" style="background:#0f766e"></span> National Research Backbone</div>
+                <div class="legend-item"><span class="swatch" style="background:#4f46e5"></span> Philanthropy & Sovereigns</div>
+                <div class="legend-item"><span class="swatch" style="background:#db2777"></span> Digital Innovators</div>
+                <div class="legend-item"><span class="swatch" style="background:#d97706"></span> Global Synergy</div>
+                <div class="legend-item"><span class="swatch" style="background:#dc2626"></span> Regulatory Bodies</div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- View 1: Network Graph -->
+            <section id="view-network" class="view active">
+                <div class="header">
+                    <h2>Maternal & Child Health Ecosystem</h2>
+                    <p>Strategic mapping of MCH stakeholders and convergence in India.</p>
+                </div>
+                <div class="network-wrapper">
+                    <div id="mynetwork"></div>
+                    <div id="side-panel" class="hidden">
+                        <h3 id="panel-title">Node Title</h3>
+                        <p id="panel-desc">Node Description</p>
+                        <div id="panel-details"></div>
+                        <button id="close-panel" class="btn">Close</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View 2: Relationship Explorer -->
+            <section id="view-directory" class="view hidden" style="display: flex; flex-direction: column;">
+                <div class="header">
+                    <h2>Stakeholder Relationship Explorer</h2>
+                    <p>Select a stakeholder to reveal their precise dependencies and systemic integrations.</p>
+                </div>
+                <div class="explorer-wrapper">
+                    <!-- Left: List -->
+                    <div class="explorer-list">
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Search stakeholders...">
+                        </div>
+                        <div id="stakeholder-list" class="scroller">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <!-- Right: Details -->
+                    <div class="explorer-details scroller">
+                        <div id="detail-panel">
+                            <div class="empty-state">
+                                <h3>Select a Stakeholder</h3>
+                                <p>Click on any entity in the directory to explore their relationships and public collaborations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View 3: Architecture Insights -->
+            <section id="view-workstream" class="view hidden">
+                <div class="header">
+                    <h2>Ecosystem Breakdown</h2>
+                    <p>Structural overview showing the distribution of multi-stakeholder actors.</p>
+                </div>
+
+                <div class="chart-section">
+                    <div class="chart-container">
+                        <canvas id="stakeholderChart"></canvas>
+                    </div>
+                    <div id="category-legend" class="custom-legend">
+                        <!-- Legend populated by JS -->
+                    </div>
+                </div>
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>MCH Convergence</h3>
+                        <p>Agencies like MoHFW and MWCD coordinate aggressively with NITI Aayog to execute POSHAN Abhiyaan and monitor critical maternal metrics.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Clinical Cohort Translation</h3>
+                        <p>Institutes like THSTI (GARBH-Ini) and NIRRCH decode complex maternal field datasets to drive actionable biological interventions.</p>
+                    </div>
+                    <div class="card">
+                        <h3>AI & Infrastructure</h3>
+                        <p>Partners like Wadhwani AI deploy mobile newborn anthropometry while MeitY secures the massive national tracking repositories.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Data & Application Logic -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Init logic triggers on load.
+    </script>
+</body>
+</html>
