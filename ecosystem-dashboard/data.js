@@ -1,95 +1,153 @@
-// Strategic Ecosystem Mapping: Maternal and Child Health Stakeholders in India
+// Strategic Ecosystem Mapping: Stakeholders in India's Healthcare Domain
 
 const nodesArray = [
-    // --- GOVERNMENTAL & REGULATORY ANCHORS ---
-    { id: 'gov_mohfw', label: 'MoHFW', group: 'governance', title: 'Ministry of Health & Family Welfare', desc: 'The central authority implementing the RMNCAH+N strategy and the Janani Suraksha Yojana (JSY).' },
-    { id: 'gov_mwcd', label: 'MWCD', group: 'governance', title: 'Ministry of Women and Child Development', desc: 'The anchor ministry for the POSHAN Abhiyaan targeting stunting, under-nutrition, and low birth weight.' },
-    { id: 'gov_niti', label: 'NITI Aayog', group: 'governance', title: 'National Institution for Transforming India', desc: 'Responsible for the Aspirational Districts Programme and monitoring POSHAN Abhiyaan metrics.' },
-    { id: 'gov_icmr', label: 'ICMR', group: 'governance', title: 'Indian Council of Medical Research', desc: 'The apex body for the formulation and coordination of biomedical research in India.' },
-    { id: 'gov_dbt', label: 'DBT', group: 'governance', title: 'Department of Biotechnology', desc: 'Funds and coordinates massive translational biology and maternal clinical research cohorts.' },
-    { id: 'gov_anrf', label: 'ANRF', group: 'governance', title: 'Anusandhan National Research Foundation', desc: 'The newly established apex body providing extramural R&D funding for basic and applied science.' },
-    { id: 'gov_psa', label: 'Office of PSA', group: 'governance', title: 'Office of the Principal Scientific Adviser', desc: 'Formulates and coordinates major inter-ministerial Science & Technology missions, including healthcare AI.' },
-    { id: 'gov_meity', label: 'MeitY', group: 'governance', title: 'Ministry of Electronics and Information Technology', desc: 'Provides the critical digital infrastructure required for national health tracking systems.' },
-    { id: 'reg_cdsco', label: 'DCGI / CDSCO', group: 'regulatory', title: 'Central Drugs Standard Control Organisation', desc: 'The National Regulatory Authority overseeing clinical trials and pediatric vaccine approvals.' },
-    { id: 'com_midac', label: 'MIDAC', group: 'commercializer', title: 'Medical Innovations Development Acceleration Council', desc: 'A Section 8 company set up to facilitate the commercialization of medical intellectual property.' },
+    // --- GOVERNANCE, POLICY & REGULATORY ---
+    { id: 'gov_goi', label: 'GoI', group: 'governance', title: 'Government of India', desc: 'Central orchestrator of national health missions and overall healthcare expansion strategies.' },
+    { id: 'gov_mohfw', label: 'MoHFW', group: 'governance', title: 'Ministry of Health and Family Welfare', desc: 'Central authority executing national public health infrastructure and telemedicine deployments.' },
+    { id: 'gov_psa', label: 'Office of PSA', group: 'governance', title: 'Office of the Principal Scientific Adviser', desc: 'Drives inter-ministerial Science & Technology missions including national healthcare AI strategies.' },
+    { id: 'gov_meity', label: 'MeitY', group: 'governance', title: 'Ministry of Electronics and Information Technology', desc: 'Builds and governs the Digital Public Infrastructure and national patient registries.' },
+    { id: 'gov_dbt', label: 'DBT', group: 'governance', title: 'Department of Biotechnology', desc: 'Acts as the primary sovereign funding body for deep clinical and translational biological research.' },
+    { id: 'gov_icmr', label: 'ICMR', group: 'governance', title: 'Indian Council of Medical Research', desc: 'Apex body driving formulation, coordination, and ethical oversight of biomedical research.' },
+    { id: 'gov_csir', label: 'CSIR', group: 'governance', title: 'Council of Scientific and Industrial Research', desc: 'Premier R&D organization managing widespread industrial and biological systemic research.' },
+    { id: 'gov_anrf', label: 'ANRF', group: 'governance', title: 'Anusandhan National Research Foundation', desc: 'Executes major extramural research funding like the MAHA MedTech Mission for local manufacturing.' },
+    { id: 'res_nirdh', label: 'ICMR-NIRDH', group: 'governance', title: 'National Institute for Research in Digital Health', desc: 'Oversees health data analytics and ethical valuation trajectories for AI health tools.' },
+    { id: 'com_midac', label: 'MIDAC', group: 'commercializer', title: 'Medical Innovations Development Acceleration Council', desc: 'A Section 8 entity set up by ICMR to manage IP and commercialize domestic medical technologies.' },
+    { id: 'res_nimr', label: 'ICMR-NIMR', group: 'governance', title: 'National Institute of Malaria Research', desc: 'Oversees specialized malaria and transmissible disease interventions and tracking protocols.' },
+    { id: 'reg_dcgi', label: 'DCGI', group: 'regulatory', title: 'Drugs Controller General of India', desc: 'Manages clinical trial approvals and aligns regulatory pathways with international standards.' },
+    { id: 'reg_tag', label: 'Technical Advisory Groups', group: 'regulatory', title: 'Independent Expert Committees', desc: 'Provides strict objective and technical oversight guiding national health and immunization policies.' },
+    { id: 'reg_dsmb', label: 'DSMB', group: 'regulatory', title: 'Data and Safety Monitoring Boards', desc: 'Monitors specialized clinical trials ensuring absolute safety and producing critical efficacy data.' },
 
-    // --- PHILANTHROPIC & SOVEREIGN FUNDERS ---
-    { id: 'fun_bmgf', label: 'Gates Foundation', group: 'funder', title: 'Bill & Melinda Gates Foundation', desc: 'A massive-scale primary funder of MCH technical assistance, clinical research, and structural capacity.' },
-    { id: 'tech_wadhwani', label: 'Wadhwani AI', group: 'tech_partner', title: 'Wadhwani Institute for Artificial Intelligence', desc: 'Develops AI-based solutions for newborn anthropometry and integrates into telemedicine.' },
-    { id: 'tech_koita', label: 'Koita Foundation', group: 'tech_partner', title: 'Koita Foundation', desc: 'Drives digital health capacity building, establishing dedicated MCH digital care centers.' },
-    { id: 'fun_reliance', label: 'Reliance Foundation', group: 'funder', title: 'Reliance Foundation', desc: 'Conducts massive MCH outreach and co-funds digital monitoring during labor and delivery via ASMAN.' },
-    { id: 'fun_tata', label: 'TATA Trusts', group: 'funder', title: 'Tata Trusts', desc: 'Funds extensive nutrition and maternal health programs, deeply backing data analytics.' },
-    { id: 'fun_piramal', label: 'Piramal Foundation', group: 'funder', title: 'Piramal Foundation', desc: 'Focuses on executing health improvements directly within Aspirational Districts.' },
-    { id: 'fun_novo', label: 'Novo Nordisk Foundation', group: 'funder', title: 'Novo Nordisk Foundation', desc: 'Supports MCH by funding global micronutrient composition studies for pregnant/lactating women (MoMS).' },
-    { id: 'fun_jica', label: 'JICA', group: 'funder', title: 'Japan International Cooperation Agency', desc: 'Provides ODA loans to physically upgrade extensive maternal healthcare infrastructure.' },
-    { id: 'fun_eib', label: 'EIB', group: 'funder', title: 'European Investment Bank', desc: 'Finances gender-focused climate and microfinance projects intersecting with maternal economic stability.' },
-    { id: 'fun_gic', label: 'GIC', group: 'funder', title: 'Government of Singapore Investment Corporation', desc: 'Provides the massive private capital backbone necessary for funding tertiary Asian MCH hospital chains.' },
+    // --- PHILANTHROPY, SOVEREIGN CAPITAL & GLOBAL SYNERGY ---
+    { id: 'fun_bmgf', label: 'Gates Foundation', group: 'funder', title: 'Bill & Melinda Gates Foundation', desc: 'Massive scale philanthropic capital deployer utilizing internal ICO teams to execute complex integrations.' },
+    { id: 'fun_novo', label: 'Novo Nordisk', group: 'funder', title: 'Novo Nordisk Foundation', desc: 'Funds the EVAH initiative targeting evaluation schemas for emergent AI health tools.' },
+    { id: 'fun_eib', label: 'EIB', group: 'funder', title: 'European Investment Bank', desc: 'Deploys localized microfinance mechanisms directly targeting women\'s economic and health empowerment.' },
+    { id: 'fun_reliance', label: 'Reliance Foundation', group: 'funder', title: 'Reliance Foundation', desc: 'Corporate philanthropy partner funding widespread digital health monitoring projects like ASMAN.' },
+    { id: 'fun_tata', label: 'TATA Trusts', group: 'funder', title: 'Tata Trusts', desc: 'Highly active corporate philanthropy running centers of excellence and co-funding critical public health metrics.' },
+    { id: 'gov_niti', label: 'NITI Aayog', group: 'governance', title: 'National Institution for Transforming India', desc: 'Apex policy think tank commanding data monitoring cells and the sweeping Aspirational Districts program.' },
+    { id: 'fun_piramal', label: 'Piramal Foundation', group: 'funder', title: 'Piramal Foundation', desc: 'Drives grassroots execution for Aspirational Districts and specializes in localized tribal health alliances.' },
+    { id: 'fun_koita', label: 'Koita Foundation', group: 'funder', title: 'Koita Foundation', desc: 'Rapidly drives digital health capacity by funding specialized embedded centers inside academic hubs.' },
+    { id: 'fun_wadhwani', label: 'Wadhwani Foundation', group: 'funder', title: 'Wadhwani Foundation', desc: 'Drives philanthropic digital execution and partners directly to upscale national telemedicine architectures.' },
+    { id: 'tech_wadhwani', label: 'Wadhwani AI', group: 'tech_partner', title: 'Wadhwani Institute for Artificial Intelligence', desc: 'Develops embedded AI algorithms designed specifically for public health and national deployment.' },
+    { id: 'fun_mirik', label: 'Mirik ITRI', group: 'funder', title: 'Mirik ITRI', desc: 'Functions as a specialized agility mechanism injecting early-stage pilot capital to bridge startup funding gaps.' },
+    { id: 'fun_paa', label: 'Philanthropy Asia Alliance', group: 'funder', title: 'Philanthropy Asia Alliance Community', desc: 'A massive regional aggregator syndicating capital alongside WEF for climate and health initiatives.' },
+    { id: 'glo_wef', label: 'WEF', group: 'global', title: 'World Economic Forum', desc: 'Brings immense global spotlight to localized climate and health initiatives and awards.' },
+    { id: 'glo_nus', label: 'NUS', group: 'global', title: 'National University of Singapore', desc: 'Elite global academic collaborator tackling complex regional disease genomics architectures.' },
+    { id: 'glo_nrf', label: 'Singapore NRF', group: 'global', title: 'National Research Foundation, Singapore', desc: 'Maintains state-to-state agreements to drive synthetic biology and advanced diagnostics creation.' },
+    { id: 'glo_astar', label: 'A*STAR DxD Hub', group: 'global', title: 'Agency for Science, Technology and Research', desc: 'High-tech Singaporean hub accelerating scalable diagnostic equipment design.' },
+    { id: 'fun_jica', label: 'JICA', group: 'funder', title: 'Japan International Cooperation Agency', desc: 'Provides sweeping ODA loans targeted precisely at upgrading massive tertiary hospital infrastructure.' },
+    { id: 'fun_gic', label: 'GIC', group: 'funder', title: 'Government of Singapore Investment Corporation', desc: 'Sovereign wealth deploying private capital to build out India’s sprawling tertiary hospital delivery networks.' },
+    { id: 'glo_drc', label: 'DRC', group: 'global', title: 'Democratic Republic of Congo', desc: 'Primary beneficiary of South-South institutional learning and ASHA health delivery export.' },
+    { id: 'glo_lmic', label: 'LMICs', group: 'global', title: 'Low and Middle-Income Countries', desc: 'Global networks importing and localizing successful Indian digital healthcare deployment paradigms.' },
+    { id: 'glo_who', label: 'WHO', group: 'global', title: 'World Health Organization', desc: 'Enforces international safety boundaries and establishes pediatric emergency utilization structures.' },
 
-    // --- NATIONAL RESEARCH & ACADEMIC ECOSYSTEM ---
-    { id: 'res_thsti', label: 'THSTI', group: 'research_academic', title: 'Translational Health Science and Technology Institute', desc: 'Leads deep clinical MCH research, notably coordinating the GARBH-Ini multidimensional pregnancy cohort.' },
-    { id: 'res_nirrch', label: 'ICMR-NIRRCH', group: 'research_academic', title: 'National Institute for Research in Reproductive and Child Health', desc: 'An ICMR institute conducting critical field research on tribal maternal health and nutrition.' },
-    { id: 'res_nirdh', label: 'ICMR-NIRDH', group: 'research_academic', title: 'National Institute for Research in Digital Health', desc: 'Provides biostatistics and data science capabilities for analyzing large-scale MCH and immunization sets.' },
-    { id: 'res_nin', label: 'ICMR-NIN', group: 'research_academic', title: 'National Institute of Nutrition', desc: 'Conducts fundamental research establishing the critical dietary evidence base for the POSHAN Abhiyaan.' },
-    { id: 'res_cmc', label: 'CMC Vellore', group: 'research_academic', title: 'Christian Medical College Vellore', desc: 'Engaged in cutting-edge MCH research, vaccine trials, and localized tribal maternal health interventions.' },
-    { id: 'res_iit_madras', label: 'IIT Madras CeRAI', group: 'research_academic', title: 'Centre for Responsible AI, Indian Institute of Technology Madras', desc: 'Builds responsible, explainable AI risk-prediction models parsing maternal health data.' },
-    { id: 'res_iiit_delhi', label: 'IIIT Delhi', group: 'research_academic', title: 'Indraprastha Institute of Information Technology Delhi', desc: 'Develops applied NLP chatbots for rural maternal queries and integrates into national AI/ML networks.' },
-    { id: 'res_ashoka', label: 'Ashoka Univ CSBC', group: 'research_academic', title: 'Centre for Social and Behaviour Change, Ashoka University', desc: 'Applies behavioral economics to design campaigns improving Iron and Folic Acid uptake in pregnancies.' },
-    { id: 'res_instem', label: 'InSTEM (WoRtH)', group: 'research_academic', title: 'Institute for Stem Cell Science and Regenerative Medicine', desc: 'Develops stem cell-based organoid models to research female reproductive health.' },
+    // --- ACADEMIC & RESEARCH HUBS ---
+    { id: 'res_thsti', label: 'THSTI', group: 'research_academic', title: 'Translational Health Science and Technology Institute', desc: 'Leads complex maternal clinical cohorts to generate data for subsequent AI analytical training.' },
+    { id: 'res_instem', label: 'InSTEM', group: 'research_academic', title: 'Institute for Stem Cell Science and Regenerative Medicine', desc: 'Executes highly specialized stem cell and reproductive biology research.' },
+    { id: 'res_ccmb', label: 'CCMB', group: 'research_academic', title: 'Centre for Cellular and Molecular Biology', desc: 'An elite lab mapping localized Indian genomic profiles and tracking viral variants.' },
+    { id: 'res_aiims_patna', label: 'AIIMS Patna', group: 'research_academic', title: 'All India Institute of Medical Sciences Patna', desc: 'Operates as an advanced clinical testing bed for remote vitals monitoring sensors.' },
+    { id: 'res_nin', label: 'NIN', group: 'research_academic', title: 'National Institute of Nutrition', desc: 'Houses centers of excellence to decode and enforce evidence-based national dietary guidelines.' },
+    { id: 'res_iil_bombay', label: 'IIT Bombay', group: 'research_academic', title: 'Indian Institute of Technology Bombay', desc: 'Powers deeply embedded digital health capacity centers and collaborates on MedTech device engineering.' },
+    { id: 'res_ashoka', label: 'Ashoka Univ', group: 'research_academic', title: 'Ashoka University', desc: 'A pivotal academic nexus for incubating behavioral change and specialized digital health policy centers.' },
+    { id: 'res_iisc', label: 'IISc', group: 'research_academic', title: 'Indian Institute of Science', desc: 'Launched massive AI mapping collectives to build gold-standard machine learning training sets.' },
+    { id: 'res_artpark', label: 'ARTPARK', group: 'research_academic', title: 'AI & Robotics Technology Park', desc: 'Aggregates massive nationwide medical imaging datasets specifically tailored for Indian diversity.' },
+    { id: 'res_iit_madras', label: 'IIT Madras CeRAI', group: 'research_academic', title: 'Centre for Responsible AI, IIT Madras', desc: 'Fuses strict ethical and explainable AI frameworks against complex maternal health datasets.' },
+    { id: 'res_iiit_b', label: 'IIIT-B', group: 'research_academic', title: 'International Institute of Information Technology Bangalore', desc: 'Supports and designs highly open-source digital health architectures mapped directly to government grids.' },
+    { id: 'res_cmc', label: 'CMC Vellore', group: 'research_academic', title: 'Christian Medical College Vellore', desc: 'Massive private medical college bridging top-tier academia with immense public health clinical trial networks.' },
+    { id: 'res_iit_gauhati', label: 'IIT Gauhati', group: 'research_academic', title: 'Indian Institute of Technology Guwahati', desc: 'Leads complex regional and collaborative MedTech industrial instrument design architectures.' },
+    { id: 'res_kgmu', label: 'KGMU', group: 'research_academic', title: 'King George’s Medical University', desc: 'An immense tertiary care network acting as a massive clinical trial validation ground for digital tools.' },
+    { id: 'res_gmc', label: 'GMC', group: 'research_academic', title: 'Government Medical Colleges', desc: 'State-run academic medical hospitals vital for localized implementation and mass case validation.' },
+    { id: 'res_nirt', label: 'ICMR-NIRT', group: 'research_academic', title: 'National Institute for Research in Tuberculosis', desc: 'Provides the rigorous clinical evaluation needed to move startup AI tools into official national disease portals.' },
 
-    // --- GLOBAL COLLABORATORS ---
-    { id: 'glo_who', label: 'WHO', group: 'global', title: 'World Health Organization', desc: 'Provides definitive global health guidelines and pediatric emergency use benchmarks.' },
-    { id: 'glo_singapore', label: 'Singapore NRF/A*STAR', group: 'global', title: 'National Research Foundation & A*STAR', desc: 'Singapore\'s premier science agencies driving joint synthetic biology and AI diagnostic research.' },
-    { id: 'glo_drc', label: 'DRC Ministry of Health', group: 'global', title: 'Ministry of Public Health, Democratic Republic of Congo', desc: 'A beneficiary of South-South cooperation actively importing India\'s maternal and child health paradigms.' }
+    // --- HEALTH-TECH STARTUPS ---
+    { id: 'tech_qure', label: 'Qure.ai', group: 'tech_partner', title: 'Qure.ai', desc: 'Health-tech innovator building automated deep-learning radiology screening algorithms at mass scale.' },
+    { id: 'tech_healthplix', label: 'HealthPlix', group: 'tech_partner', title: 'HealthPlix', desc: 'Agile execution layer building vast AI-powered EMR networks empowering doctors in vernacular tiers.' },
+    { id: 'tech_cloudphysician', label: 'Cloudphysician', group: 'tech_partner', title: 'Cloudphysician', desc: 'Smart tele-ICU network effectively multiplying intensive care access across decentralized locations.' },
+    { id: 'tech_niramai', label: 'Niramai', group: 'tech_partner', title: 'Niramai Health Analytix', desc: 'Pioneers radiation-free thermal AI screening pipelines dramatically scaling breast cancer detection.' },
+
+    // --- DOMAIN EXPERTS / CONSULTANTS ---
+    { id: 'exp_ravi', label: 'Ravi Kumar AV', group: 'expert', title: 'Ravi Kumar AV', desc: 'Senior Technical Advisor specialized in driving non-communicable disease policy.' },
+    { id: 'exp_swati', label: 'Dr. Swati Bhardwaj', group: 'expert', title: 'Dr. Swati Bhardwaj', desc: 'Senior Technical Advisor establishing rigorous structural nutrition policies across populations.' },
+    { id: 'exp_ayushi', label: 'Ayushi Sharma', group: 'expert', title: 'Ayushi Manju Sharma', desc: 'DPI Partnership Lead actively brokering massive Digital Public Good infrastructure deployments.' },
+    { id: 'exp_deepmala', label: 'Deepmala Tiwari', group: 'expert', title: 'Deepmala Tiwari', desc: 'Management logic expert bridging public health theory and actionable technology deployment architectures.' },
+    { id: 'exp_jyoti', label: 'Jyoti Yadav', group: 'expert', title: 'Jyoti Yadav', desc: 'High-level Management Consultant providing tactical deployments to fuse policy with private capability.' },
+    { id: 'exp_saranya', label: 'Dr. Saranya Hariharan', group: 'expert', title: 'Dr. Saranya Hariharan', desc: 'Public health framework consultant shaping structural deployments inside leading advisory networks.' },
+    { id: 'exp_yogita', label: 'Yogita Srivastava', group: 'expert', title: 'Yogita Srivastava', desc: 'Specialized Digital Health Consultant outlining optimal deployment mechanics for state machinery.' },
+    { id: 'exp_manjot', label: 'Manjot Kaur', group: 'expert', title: 'Manjot Kaur', desc: 'Public Health Specialist engaged by major foundations to construct and assess vast system strengthenings.' },
+    { id: 'exp_ipbhagwat', label: 'I.P. Bhagwat', group: 'expert', title: 'I.P. Bhagwat', desc: 'Dedicated consultant strictly evaluating novel nutritional and nutrient intake implementations.' },
+    { id: 'exp_rigveda', label: 'Rigveda Kadam', group: 'expert', title: 'Rigveda Kadam', desc: 'Accelerates specialized AI diagnostics pipelines via direct consulting for massive philanthropic funds.' },
+    { id: 'exp_neha', label: 'Neha Ojha', group: 'expert', title: 'Neha Ojha', desc: 'Project coordinator expertly managing digital platform alignment across disparate health systems.' },
+    { id: 'exp_khyati', label: 'Khyati Chauhan', group: 'expert', title: 'Khyati Chauhan', desc: 'Direct embedded State Consultant executing complex health protocols inside localized government nodes.' },
+    { id: 'exp_kunal', label: 'Kunal Bhardwaj', group: 'expert', title: 'Kunal Bhardwaj', desc: 'Brings strategic growth evaluation tied precisely to immense public health foundation initiatives.' },
+    { id: 'exp_meeta', label: 'Meeta Mathur', group: 'expert', title: 'Meeta Mathur', desc: 'Provides global insight and tactical deployment analysis spanning massive regional nutrition distributions.' },
+    { id: 'exp_srinidhi', label: 'Srinidhi Koya', group: 'expert', title: 'Srinidhi Koya', desc: 'Analytics Officer tracking structural analytics inside localized community healthcare startups.' }
 ];
 
 const edgesArray = [
-    // --- GOVERNANCE & REGULATORY TIES ---
-    { from: 'gov_mohfw', to: 'tech_wadhwani', label: 'partners_with', proof: 'MoHFW partners directly with Wadhwani AI to deploy mobile-based newborn anthropometry into the national health systems. <a href="https://www.wadhwaniai.org/programs/shishu-maapan" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'gov_mwcd', to: 'gov_mohfw', label: 'shares_data', proof: 'MWCD shares massive national data tracking responsibilities, such as the Mother and Child Protection (MCP) card, jointly with MoHFW. <a href="https://www.niti.gov.in/sites/default/files/2020-02/POSHAN_Abhiyaan_first_progress_report_6_Feb_2019.pdf" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'gov_mwcd', to: 'gov_niti', label: 'collaborates_for_monitoring', proof: 'MWCD coordinates deeply with NITI Aayog, relying on the think tank to monitor core POSHAN Abhiyaan metrics. <a href="https://www.niti.gov.in/sites/default/files/2020-02/POSHAN_Abhiyaan_first_progress_report_6_Feb_2019.pdf" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'gov_icmr', to: 'res_nirrch', label: 'governs', proof: 'ICMR directly governs NIRRCH to conduct specialized field research on reproductive vectors. <a href="https://nirrrch.res.in" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'gov_icmr', to: 'res_nirdh', label: 'governs', proof: 'ICMR governs NIRDH to apply statistical sciences to national immunization repositories. <a href="https://nirdh.icmr.org.in" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'gov_dbt', to: 'res_thsti', label: 'primary_funder', proof: 'DBT operates as the primary sovereign funder bankrolling THSTI’s massive GARBH-Ini maternal cohort. <a href="https://thsti.res.in/newthsti/en/garbh-ini" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'gov_anrf', to: 'gov_icmr', label: 'collaborates_on_MAHA', proof: 'ANRF collaborates closely with ICMR to fund the MAHA MedTech Mission. <a href="https://www.anrfonline.in" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'gov_psa', to: 'res_iiit_delhi', label: 'coordinates_AI_mission', proof: 'The PSA coordinates IIIT Delhi within its expansive inter-ministerial AI in healthcare network. <a href="https://www.psa.gov.in" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'gov_meity', to: 'gov_mwcd', label: 'supports_digital_tracker', proof: 'MeitY provides the structural backbone securing MWCD’s massive POSHAN Tracker application. <a href="https://www.poshantracker.in" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'gov_meity', to: 'gov_mohfw', label: 'supports_digital_telemedicine', proof: 'MeitY hosts and maintains the underlying architecture for the MoHFW eSanjeevani platforms. <a href="https://esanjeevani.mohfw.gov.in" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'reg_cdsco', to: 'glo_who', label: 'coordinates_standards', proof: 'DCGI strictly coordinates with WHO benchmarks for emergency use listings of novel pediatric vaccines. <a href="https://cdsco.gov.in/opencms/opencms/en/About-us/Introduction/" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'gov_icmr', to: 'com_midac', label: 'establishes_IP_vehicle', proof: 'ICMR specifically established MIDAC to legally ferry government lab intellectual property to private commercialization. <a href="https://patentmitra.icmr.org.in/static/pdf/Patent%20Mitra_Launch%20Report.pdf" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
+    // Governance Orchestration
+    { from: 'gov_goi', to: 'gov_mohfw', label: 'orchestrates', proof: 'The GoI directs MoHFW to systematically deploy the national health mandates at systemic scale.' },
+    { from: 'gov_goi', to: 'gov_psa', label: 'orchestrates', proof: 'The GoI leverages the PSA\'s office to synchronize massive inter-office scientific capabilities.' },
+    { from: 'gov_goi', to: 'gov_meity', label: 'orchestrates', proof: 'The GoI mandates MeitY to develop and host all core Digital Public Infrastructure.' },
+    { from: 'gov_goi', to: 'gov_dbt', label: 'orchestrates', proof: 'The GoI manages biotechnology advancements through sweeping mandates over the DBT.' },
+    { from: 'gov_goi', to: 'gov_icmr', label: 'orchestrates', proof: 'The GoI dictates the scope of national clinical research by steering ICMR priorities.' },
+    { from: 'gov_goi', to: 'gov_csir', label: 'orchestrates', proof: 'The GoI integrates industrial and cellular research output from CSIR directly into policy.' },
+    { from: 'gov_goi', to: 'gov_anrf', label: 'orchestrates', proof: 'The GoI established ANRF to drastically amplify fundamental science and manufacturing research pools.' },
+    // Institutional Overlap
+    { from: 'gov_icmr', to: 'res_nirdh', label: 'established', proof: 'ICMR established NIRDH directly to oversee sweeping health data analytics frameworks and ethically evaluate emergent AI.' },
+    { from: 'gov_icmr', to: 'com_midac', label: 'established_vehicle', proof: 'ICMR coordinated with the Dept of Health Research to establish MIDAC specifically to break bureaucratic intellectual property deadlocks.' },
+    { from: 'gov_icmr', to: 'res_nimr', label: 'oversees', proof: 'ICMR strictly governs NIMR to maintain exact tracking on malaria vector interventions.' },
+    { from: 'gov_dbt', to: 'res_thsti', label: 'primary_funder', proof: 'DBT functions as the core funding tap allowing THSTI to run the massive GARBH-Ini cohort.' },
+    { from: 'gov_dbt', to: 'res_instem', label: 'funds_research', proof: 'DBT actively funds reproductive biology architectures isolated securely within InSTEM.' },
+    { from: 'gov_dbt', to: 'res_ccmb', label: 'supports_genomics', proof: 'DBT structurally funds and integrates CCMB’s massive genomic sequence tracking.' },
+    { from: 'reg_dcgi', to: 'glo_who', label: 'aligns_standards', proof: 'DCGI forces strict alignment with WHO baseline frameworks prior to granting emergency domestic medical usage.' },
+    { from: 'reg_tag', to: 'reg_dcgi', label: 'monitors_trials', proof: 'Independent TAG committees enforce strictly uncompromised trial oversight data sent straight to the DCGI.' },
+    { from: 'reg_dsmb', to: 'gov_mohfw', label: 'shapes_protocols', proof: 'DSMB data structurally guarantees clinical safety boundaries, completely defining subsequent MoHFW rollout plans.' },
+    
+    // Capital Integrations
+    { from: 'fun_bmgf', to: 'gov_dbt', label: 'co_funds', proof: 'BMGF deployed massive paired capital spanning alongside DBT to stand up the Grand Challenges India initiative.' },
+    { from: 'fun_bmgf', to: 'gov_icmr', label: 'funds_fellowships', proof: 'BMGF actively injects fellowship funding directly inside ICMR’s specialized clinical infrastructure.' },
+    { from: 'fun_bmgf', to: 'gov_anrf', label: 'supports_mission', proof: 'BMGF partnered straight into ANRF mechanics to financially subsidize the indigenous MAHA MedTech Mission.' },
+    { from: 'fun_bmgf', to: 'fun_novo', label: 'collaborates', proof: 'BMGF actively syndicates logic and funding lines with Novo Nordisk to construct the EVAH AI utility evaluators.' },
+    { from: 'fun_bmgf', to: 'fun_eib', label: 'partners', proof: 'BMGF orchestrated complex microfinance deployments directly coupled to massive EIB banking pipelines.' },
+    { from: 'fun_bmgf', to: 'res_aiims_patna', label: 'funds_feasibility', proof: 'BMGF directly funded experimental AIIMS Patna pilot studies testing wearable biometric labor monitoring within rural Bihar limits.' },
+    { from: 'fun_bmgf', to: 'fun_reliance', label: 'collaborates', proof: 'BMGF pooled massive oversight and capital seamlessly with Reliance Foundation via the ASMAN network.' },
+    { from: 'fun_tata', to: 'fun_bmgf', label: 'co_funds', proof: 'Tata Trusts injected simultaneous structural funds bridging with BMGF inside the ASMAN maternal monitoring mandate.' },
+    { from: 'fun_tata', to: 'gov_niti', label: 'collaborates', proof: 'Tata Trusts physically operates integrated nutritional analytics engines reporting straight to NITI Aayog monitors.' },
+    { from: 'fun_tata', to: 'res_nin', label: 'runs_center', proof: 'Tata Trusts permanently underwrites state-of-the-art nutritional excellence centers hosted directly inside NIN bases.' },
+    { from: 'fun_piramal', to: 'gov_niti', label: 'partners', proof: 'Piramal acts as the absolute boots-on-the-ground rural execution engine fulfilling NITI Aayog Aspirational mandates.' },
+    { from: 'fun_piramal', to: 'fun_bmgf', label: 'collaborates', proof: 'Piramal structurally intersects with BMGF capabilities to properly execute tribal health operations like Anamaya.' },
+    { from: 'fun_koita', to: 'res_iil_bombay', label: 'establishes_centers', proof: 'Koita Foundation deliberately fuses independent grant capital to spin up elite digital centers within IIT Bombay compounds.' },
+    { from: 'fun_koita', to: 'res_ashoka', label: 'partners', proof: 'Koita Foundation accelerates structural health-tech incubation natively inside Ashoka Univ corridors via deep funding.' },
+    { from: 'fun_wadhwani', to: 'gov_mohfw', label: 'partners', proof: 'The Wadhwani architecture legally partners with MoHFW to scale and deploy automated protocols via eSanjeevani platforms.' },
+    { from: 'tech_wadhwani', to: 'gov_mohfw', label: 'integrates_tools', proof: 'Wadhwani AI globally integrates their engineered clinical algorithmic tools straight into MoHFW telemetry networks.' },
+    { from: 'fun_mirik', to: 'tech_wadhwani', label: 'bridges_gap', proof: 'Agility groups like Mirik ITRI deploy sub-level pilot capital shielding early tools until they are mature enough for macro adoption.' },
+    { from: 'fun_paa', to: 'glo_wef', label: 'collaborates', proof: 'Philanthropy Asia Alliance directly aggregates with WEF stages to scale climate-health solutions massively.' },
+    { from: 'fun_paa', to: 'glo_nus', label: 'collaborates', proof: 'Philanthropy Asia Alliance networks integrate seamlessly with NUS researchers mapping multi-country disease lines.' },
+    { from: 'glo_nrf', to: 'gov_dbt', label: 'co_develops', proof: 'Singapore NRF maintains strict formal MoUs bridging advanced state algorithms with core DBT biology operations.' },
+    { from: 'glo_astar', to: 'gov_dbt', label: 'co_develops', proof: 'A*STAR DxD Hub shares structural diagnostics IP seamlessly across borders via DBT trilateral pipelines.' },
+    { from: 'fun_jica', to: 'gov_goi', label: 'provides_ODA_loans', proof: 'JICA executes massive capital injections directly into the GoI to fundamentally reconstruct massive tertiary delivery systems.' },
+    { from: 'fun_jica', to: 'gov_mohfw', label: 'upgrades_delivery', proof: 'JICA directly subsidizes MoHFW hospital integrations across the states accelerating the structural healthcare safety net.' },
+    { from: 'fun_gic', to: 'tech_healthplix', label: 'invests', proof: 'Sovereign wealth fundamentally scales the private capacity base buying massively into underlying healthcare delivery architectures.' }, 
+    { from: 'gov_goi', to: 'glo_drc', label: 'engages', proof: 'GoI structures legally export extremely successful community health setups directly to DRC ground ministers.' },
+    { from: 'gov_mohfw', to: 'glo_lmic', label: 'exports_frameworks', proof: 'MoHFW packages and shares localized digital health architectures allowing 10+ LMIC states to rapidly leapfrog development gaps.' },
 
-    // --- FUNDER INTERSECTIONS ---
-    { from: 'fun_bmgf', to: 'gov_icmr', label: 'co_funds_fellowships', proof: 'BMGF formally signed a Letter of Agreement with ICMR to co-fund specialized maternal and child health clinical fellowships. <a href="https://www.icmr.gov.in/international-collaboration-of-icmr" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'fun_bmgf', to: 'gov_dbt', label: 'grand_challenges', proof: 'BMGF operates the Grand Challenges India fund hand-in-hand with DBT via a $50M MCH and nutrition pledge. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1831861" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'fun_bmgf', to: 'gov_mwcd', label: 'technical_assistance', proof: 'BMGF systematically provides MWCD with high-level technical delivery support to meet strict maternal nutrition goals. <a href="https://www.gatesfoundation.org/our-work/places/india/health" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'fun_bmgf', to: 'gov_anrf', label: 'collaborates_on_MAHA', proof: 'BMGF and ANRF jointly fund the MAHA MedTech Mission to ensure affordable indigenous maternal device manufacturing. <a href="https://www.anrfonline.in" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'fun_reliance', to: 'fun_bmgf', label: 'co_funds_ASMAN', proof: 'Reliance Foundation co-funds the ASMAN alliance directly with the Gates Foundation to securely monitor labor cases digitally. <a href="https://reliancefoundation.org" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'fun_tata', to: 'fun_bmgf', label: 'co_funds_ASMAN', proof: 'Tata Trusts partners alongside BMGF and Reliance into the ASMAN pooled fund. <a href="https://reliancefoundation.org" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'fun_tata', to: 'gov_niti', label: 'analytics_support', proof: 'TATA Trusts actively underwrites NITI Aayog’s Monitoring and Data Analytics Cell for POSHAN evaluation. <a href="https://niti.gov.in" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'fun_piramal', to: 'gov_niti', label: 'implementation_partner', proof: 'Piramal Foundation operates as the flagship boots-on-the-ground implementation ally for NITI’s Aspirational Districts parameters. <a href="https://niti.gov.in" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'fun_bmgf', to: 'res_thsti', label: 'research_grant', proof: 'BMGF provides direct extramural capital accelerating THSTI’s localized maternal cohort studies. <a href="https://thsti.res.in/newthsti/en/garbh-ini" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'fun_bmgf', to: 'res_instem', label: 'research_grant', proof: 'BMGF finances InSTEM’s WoRtH program examining non-hormonal female reproductive vectors. <a href="https://www.gatesfoundation.org/our-work/places/india/health" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'fun_jica', to: 'gov_mohfw', label: 'infrastructure_ODA', proof: 'JICA directly subsidizes massive state-level upgrades, like Chennai’s Institute of Child Health, coordinating inside MoHFW frameworks. <a href="https://www.jica.go.jp/english/index.html" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'fun_eib', to: 'fun_bmgf', label: 'microfinance_partnership', proof: 'EIB deployed a €30 million microfinance instrument alongside the Gates Foundation deliberately empowering female health entrepreneurs. <a href="https://www.gatesfoundation.org/ideas/media-center/press-releases/2024/04/eib-women-access-capital" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
+    // Academic & StartUP Executions
+    { from: 'res_iisc', to: 'gov_icmr', label: 'MOU_ARTPARK', proof: 'IISc officially executed a massive MoU with ICMR effectively establishing ARTPARK constraints to build out India’s AI training basis.' },
+    { from: 'res_iit_madras', to: 'res_thsti', label: 'collaborates', proof: 'IIT Madras securely patches powerful CeRAI analytical pipelines precisely against THSTI\'s sprawling proprietary cohort datasets.' },
+    { from: 'res_iiit_b', label: 'aligns_frameworks', to: 'gov_meity', proof: 'IIIT-B strictly builds open source architectures inherently formatted to interface immediately with MeitY’s massive national registries.' },
+    { from: 'res_cmc', label: 'conducts_trials', to: 'gov_mohfw', proof: 'CMC Vellore harnesses raw clinical prestige to perform massive Phase III interventions actively mandated by MoHFW protocol loops.' },
+    { from: 'res_iit_gauhati', to: 'res_iil_bombay', label: 'engages', proof: 'IIT Gauhati successfully combines immense MedTech design iterations synchronously with IIT Bombay laboratories.' },
+    { from: 'tech_qure', to: 'res_kgmu', label: 'validated_by', proof: 'Startups deploy massive diagnostic arrays directly into networks like KGMU or GMC specifically for pure tertiary validation tracking.' },
+    { from: 'tech_healthplix', to: 'gov_meity', label: 'builds_on_DPI', proof: 'Vast B2B platforms build their specialized operational rails directly atop the native DPI systems established by MeitY.' },
+    { from: 'tech_cloudphysician', to: 'gov_meity', label: 'builds_on_DPI', proof: 'Tele-ICU platforms actively rely on centralized digital registration schemas legally propagated by government tech units.' },
+    { from: 'res_nirt', to: 'tech_wadhwani', label: 'clinically_validates', proof: 'Elite labs like NIRT proved instrumental in physically validating complex tools like LPA AI prior to massive government integration requests.' },
 
-    // --- RESEARCH & ACADEMIC BACKBONE ---
-    { from: 'res_nin', to: 'gov_mwcd', label: 'provides_evidence_base', proof: 'NIN’s core dietary research forms the immutable clinical foundation upon which MWCD architects the entire POSHAN Abhiyaan. <a href="https://nin.res.in/newsletter/Sep_2025_Newsletter.pdf" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'res_iit_madras', to: 'res_thsti', label: 'analyzes_GARBH-Ini', proof: 'IIT Madras CeRAI applies advanced risk-prediction algorithms explicitly against THSTI\'s sprawling GARBH-Ini pregnancy datasets. <a href="https://thsti.res.in/newthsti/en/garbh-ini" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'res_instem', to: 'gov_dbt', label: 'primary_funder', proof: 'InSTEM operates heavily under DBT sponsorship to advance complex female stem cell science methodologies. <a href="https://dbtindia.gov.in" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-
-    // --- GLOBAL SYNERGY ---
-    { from: 'glo_who', to: 'gov_mohfw', label: 'provides_guidelines', proof: 'The WHO maintains an active directive channel to MoHFW enforcing supreme international safety baselines. <a href="https://who.int/india" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'glo_singapore', to: 'gov_dbt', label: 'joint_research_MoU', proof: 'Singaporean NRF/A*STAR executed active trilateral MoUs with DBT financing rapid synthetic biology and AI diagnostic incubation. <a href="https://spap.jst.go.jp/investigation/downloads/2024_rr_02_en.pdf" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' },
-    { from: 'gov_mohfw', to: 'glo_drc', label: 'transfers_knowledge', proof: 'Under South-South cooperation, India actively transfers its deeply mature community ASHA paradigms straight to DRC frontline planners. <a href="https://m2m.org/2025/09/12/mothers2mothers-in-drc/" target="_blank" style="color:#d97757; text-decoration:underline;">[Source]</a>' }
+    // Expert Deployment Constraints
+    { from: 'exp_ravi', to: 'gov_mohfw', label: 'advises', proof: 'Senior Technical Advisors structure complex nutrition guidelines operating frequently to bridge external science directly into MoHFW pipelines.' },
+    { from: 'exp_ayushi', to: 'gov_meity', label: 'brokers_deployments', proof: 'DPI Partnership Leads securely establish critical cross-functional integrations rapidly scaling DPI frameworks via Gov nodes.' },
+    { from: 'exp_jyoti', to: 'gov_niti', label: 'consults', proof: 'Management Consultants structurally inject high-grade operational mechanics to allow Think Tanks to deploy at mass scale safely.' },
+    { from: 'fun_bmgf', to: 'exp_manjot', label: 'engages', proof: 'The Gates Foundation strictly engages specialized experts specifically to dynamically consult on and verify complex system strengthening grants.' },
+    { from: 'fun_bmgf', to: 'exp_ipbhagwat', label: 'utilizes_consultant', proof: 'Specialized consultants are activated deeply inside foundation pipelines specifically to vet high-level nutritional strategies globally.' },
+    { from: 'fun_bmgf', to: 'exp_rigveda', label: 'utilizes_specialist', proof: 'Foundations deploy diagnostic specialists immediately to bypass technical adoption delays within massive MedTech deployments.' },
+    { from: 'exp_khyati', to: 'gov_mohfw', label: 'integrates_with', proof: 'State Consultants operate extensively embedded right inside Health Departments allowing massive direct-to-ground translation capabilities.' },
+    { from: 'exp_srinidhi', to: 'gov_meity', label: 'tracks_analytics', proof: 'Health Analytics Officers deployed in B2B endpoints structurally rely on centralized data reporting schemas to optimize their models.' }
 ];
-
-// Dynamically assign hierarchical levels to mimic a neural network (Left to Right flow)
-const levelMap = {
-    'funder': 0, 'global': 0,
-    'governance': 1, 'regulatory': 1,
-    'tech_partner': 2, 'commercializer': 2,
-    'research_academic': 3
-};
-
-nodesArray.forEach(n => {
-    n.level = levelMap[n.group] !== undefined ? levelMap[n.group] : 4;
-});

@@ -9,7 +9,8 @@ const groupColors = {
     'tech_partner': '#db2777',
     'global': '#d97706',
     'regulatory': '#dc2626',
-    'commercializer': '#7c3aed'
+    'commercializer': '#7c3aed',
+    'expert': '#16a34a'
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -173,7 +174,8 @@ document.addEventListener('DOMContentLoaded', () => {
         'tech_partner': 'Digital Innovators',
         'global': 'Global Synergy',
         'regulatory': 'Regulatory Bodies',
-        'commercializer': 'Commercialization Engine'
+        'commercializer': 'Commercialization Engine',
+        'expert': 'Domain Experts & Consultants'
     };
 
     function renderStakeholderList(searchTerm = '') {
