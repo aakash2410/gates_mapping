@@ -16,7 +16,7 @@ const groupColors = {
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Initialize Network
     const container = document.getElementById('mynetwork');
-    
+
     // Determine which nodes actually have relationships
     const linkedNodeIds = new Set();
     edgesArray.forEach(e => {
@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const network = new vis.Network(container, data, options);
 
     // Force diagram to 70% zoom initially
-    network.once("stabilizationIterationsDone", function() {
+    network.once("stabilizationIterationsDone", function () {
         network.moveTo({ scale: 0.7 });
     });
 
@@ -113,20 +113,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const panelTitle = document.getElementById('panel-title');
     const panelDesc = document.getElementById('panel-desc');
     const panelDetails = document.getElementById('panel-details');
-    
+
     network.on('click', (params) => {
         if (params.nodes.length > 0) {
             const nodeId = params.nodes[0];
             const nodeData = nodes.get(nodeId);
-            
+
             panelTitle.textContent = nodeData.title ? `${nodeData.title} (${nodeData.label})` : nodeData.label;
             panelDesc.textContent = nodeData.desc ? nodeData.desc : `Type: ${nodeData.group}`;
-            
+
             // Find semantic relations for this node
             const connectedEdges = edges.get({
                 filter: item => item.from === nodeId || item.to === nodeId
             });
-            
+
             let html = '<div style="margin-bottom: 1rem;"><strong>Connections:</strong></div><ul style="padding-left:1.5rem; color:#475569; font-size:0.9rem; margin-bottom: 1rem;">';
             connectedEdges.forEach(e => {
                 const targetNode = e.from === nodeId ? nodes.get(e.to) : nodes.get(e.from);
@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             html += '</ul>';
             panelDetails.innerHTML = html;
-            
+
             sidePanel.classList.remove('hidden');
         } else {
             sidePanel.classList.add('hidden');
@@ -178,11 +178,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Grouping labels
     const groupLabels = {
-        'governance': 'Apex Governance',
-        'funder': 'Philanthropy & Sovereigns',
-        'research_academic': 'Research Backbone',
-        'tech_partner': 'Digital Innovators',
-        'global': 'Global Synergy',
+        'governance': 'Governance',
+        'funder': 'Philanthropy',
+        'research_academic': 'Research and Academics',
+        'tech_partner': 'Tech Partners',
+        'global': 'Global Actors',
         'regulatory': 'Regulatory Bodies',
         'commercializer': 'Commercialization Engine',
         'expert': 'Domain Experts & Consultants'
@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         nodesArray.forEach(s => {
             if (s.group === 'hub') return;
-            if (s.label.toLowerCase().includes(searchTerm.toLowerCase()) || 
+            if (s.label.toLowerCase().includes(searchTerm.toLowerCase()) ||
                 (s.title && s.title.toLowerCase().includes(searchTerm.toLowerCase()))) {
                 if (grouped[s.group]) grouped[s.group].push(s);
             }
@@ -232,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Explicitly binding selectStakeholder to window so HTML injected buttons can access it
-    window.selectStakeholder = function(id) {
+    window.selectStakeholder = function (id) {
         activeStakeholderId = id;
         renderStakeholderList(searchInput.value);
         renderDetailPanel(id);
@@ -241,7 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function renderDetailPanel(id) {
         const panel = document.getElementById('detail-panel');
         const sh = nodesArray.find(n => n.id === id);
-        
+
         // Find relationships
         const rels = edgesArray.filter(r => r.from === id || r.to === id);
 
@@ -286,15 +286,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 `;
             });
         }
-        
+
         html += `</div>`;
         panel.innerHTML = html;
-        
+
         // Also highlight node in network graph seamlessly
         try {
             network.selectNodes([id]);
             network.focus(id, { scale: 1.2, animation: { duration: 500, easingFunction: 'easeInOutQuad' } });
-        } catch(e) {}
+        } catch (e) { }
     }
 
     searchInput.addEventListener('input', (e) => {
@@ -307,7 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function initChart() {
         const counts = {};
         Object.keys(groupLabels).forEach(k => counts[k] = 0);
-        
+
         nodesArray.forEach(n => {
             if (n.group !== 'hub' && counts[n.group] !== undefined) {
                 counts[n.group]++;
@@ -319,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const bgColors = Object.keys(counts).map(k => groupColors[k]);
 
         const ctx = document.getElementById('stakeholderChart');
-        if(!ctx) return;
+        if (!ctx) return;
 
         new Chart(ctx.getContext('2d'), {
             type: 'doughnut',
@@ -344,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const legendContainer = document.getElementById('category-legend');
         Object.keys(counts).forEach(key => {
-            if(counts[key] > 0) {
+            if (counts[key] > 0) {
                 legendContainer.innerHTML += `
                     <div class="legend-row">
                         <div class="legend-row-left">
