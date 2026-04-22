@@ -17,8 +17,18 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Initialize Network
     const container = document.getElementById('mynetwork');
     
+    // Determine which nodes actually have relationships
+    const linkedNodeIds = new Set();
+    edgesArray.forEach(e => {
+        linkedNodeIds.add(e.from);
+        linkedNodeIds.add(e.to);
+    });
+
+    // Only map nodes that are linked to the visual diagram
+    const graphNodesArray = nodesArray.filter(node => linkedNodeIds.has(node.id));
+
     // Convert base data arrays to vis datasets
-    const nodes = new vis.DataSet(nodesArray.map(node => {
+    const nodes = new vis.DataSet(graphNodesArray.map(node => {
         // Apply aesthetic properties based on group
         return {
             ...node,
